@@ -1,6 +1,6 @@
 *{box-sizing:border-box}
 html{background:#d6dad4;min-height:100%;color:#28352c}
-body{margin:0;min-height:100svh;display:grid;place-items:center;font-family:Georgia,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#d6dad4}
+body{margin:0;min-height:100svh;display:grid;place-items:center;font-family:"Noto Serif KR","AppleMyungjo","Nanum Myeongjo",Georgia,serif;background:#d6dad4}
 .card{position:relative;isolation:isolate;width:100%;max-width:510px;min-height:max(720px,100svh);overflow:hidden;background:var(--card-background);display:flex;align-items:flex-start;justify-content:center}
 .decor{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
 .decor img{position:absolute;display:block;height:auto;user-select:none}
@@ -22,14 +22,14 @@ body{margin:0;min-height:100svh;display:grid;place-items:center;font-family:Geor
 .greeting{width:100%;position:relative;text-align:center;padding:clamp(100px,13svh,138px) 25px 0;animation:appear .8s ease-out both}
 .year{margin:0 0 26px;line-height:0;display:flex;justify-content:center}
 .year img{display:block;width:clamp(145px,43vw,190px);height:auto}
-h1{font-family:"AppleMyungjo","Nanum Myeongjo","Noto Serif CJK KR","Batang",Georgia,serif;font-size:clamp(39px,10.65vw,55px);font-weight:700;line-height:1.27;letter-spacing:-.045em;color:#202c24;margin:0;word-break:keep-all}
-html[lang="it"] h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(38px,13vw,52px);line-height:1.03;letter-spacing:-.045em;white-space:nowrap;min-height:clamp(101px,26.78vw,140px);display:block;align-content:center;text-align:center}
+h1{font-family:"Noto Serif KR","AppleMyungjo","Nanum Myeongjo","Noto Serif CJK KR","Batang",Georgia,serif;font-size:clamp(39px,10.65vw,55px);font-weight:700;line-height:1.27;letter-spacing:-.045em;color:#202c24;margin:0;word-break:keep-all}
+html[lang="it"] h1{font-family:"Noto Serif KR",Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(38px,13vw,52px);line-height:1.03;letter-spacing:-.045em;white-space:nowrap;min-height:clamp(101px,26.78vw,140px);display:block;align-content:center;text-align:center}
 .ornament{display:flex;align-items:center;gap:9px;justify-content:center;color:#8ea28a;margin:25px auto 18px;width:76%}
 .ornament span{height:1px;flex:1;background:currentColor}
-.message{font:400 clamp(16px,4.05vw,18px)/1.68 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#414d41;margin:0 auto;max-width:342px;text-wrap:pretty;word-break:keep-all}
-html[lang="it"] .message{font-family:Georgia,"Times New Roman",serif;line-height:1.56}
-.signature{font:700 16px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;color:#000;margin:18px 0 0}
-html[lang="it"] .signature{font:italic 700 16px/1.4 Georgia,serif}
+.message{font:400 clamp(16px,4.05vw,18px)/1.68 "Noto Serif KR","AppleMyungjo","Nanum Myeongjo",Georgia,serif;color:#414d41;margin:0 auto;max-width:342px;text-wrap:pretty;word-break:keep-all}
+html[lang="it"] .message{font-family:"Noto Serif KR",Georgia,"Times New Roman",serif;line-height:1.56}
+.signature{font:700 16px/1.5 "Noto Serif KR","AppleMyungjo","Nanum Myeongjo",Georgia,serif;color:#000;margin:18px 0 0}
+html[lang="it"] .signature{font:italic 700 16px/1.4 "Noto Serif KR",Georgia,serif}
 @keyframes appear{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
 @keyframes rise{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
 @keyframes sheep-breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.008,1.014)}}
