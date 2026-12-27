@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" fill="none">
+  <defs><clipPath id="pane"><circle cx="500" cy="500" r="481"/></clipPath></defs>
+  <circle cx="500" cy="500" r="482" fill="#fff" fill-opacity=".46"/>
+  <g clip-path="url(#pane)" stroke="#fff" stroke-opacity=".64" stroke-width="18">
+    <path d="M175 0V1000 M243 0V1000 M311 0V1000 M689 0V1000 M757 0V1000 M825 0V1000"/>
+    <path d="M0 280H1000 M0 348H1000 M0 416H1000 M0 584H1000 M0 652H1000 M0 720H1000"/>
+  </g>
+  <circle cx="500" cy="500" r="482" stroke="#fff" stroke-opacity=".78" stroke-width="28"/>
+</svg>
