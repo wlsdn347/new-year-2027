@@ -63,13 +63,15 @@ setLanguage(inferLanguage());
   const image=document.querySelector('#sheep-frame');
   if(!button||!image)return;
   const paths=['sheep.png','sheep-surprised.png'];
-  const sprites=paths.map(src=>{const img=new Image();img.src=src;return img});
-  const ready=Promise.all(sprites.map(img=>img.decode?img.decode():new Promise((resolve,reject)=>{
-    if(img.complete){img.naturalWidth?resolve():reject();return}
-    img.onload=resolve;img.onerror=reject;
+  const ready=Promise.all(paths.map(src=>new Promise((resolve,reject)=>{
+    const img=new Image();
+    img.onload=()=>resolve(img);
+    img.onerror=reject;
+    img.src=src;
+    if(img.complete&&img.naturalWidth)resolve(img);
   }))).then(()=>true,()=>false);
   let running=false;
-  button.addEventListener('click',async()=>{
+  async function react(){
     if(running)return;
     running=true;
     if(!await ready){running=false;return}
@@ -84,5 +86,26 @@ setLanguage(inferLanguage());
       else{button.classList.remove('is-reacting');image.src=paths[0];running=false}
     }
     requestAnimationFrame(tick);
-  });
+  }
+  button.addEventListener('click',react);
+  // Honor real touch taps independently of synthetic click and CSS hit testing.
+  const card=button.closest('.card');
+  let touchStart=null;
+  function insideSheep(x,y){
+    const r=button.getBoundingClientRect();
+    return x>=r.left+r.width*.21&&x<=r.right-r.width*.21&&
+      y>=r.top+r.height*.54&&y<=r.bottom;
+  }
+  card.addEventListener('touchstart',event=>{
+    const t=event.changedTouches[0];
+    touchStart=event.touches.length===1&&t&&insideSheep(t.clientX,t.clientY)&&!event.target.closest('.languages')
+      ?{id:t.identifier,x:t.clientX,y:t.clientY}:null;
+  },{capture:true,passive:true});
+  card.addEventListener('touchend',event=>{
+    const start=touchStart;touchStart=null;
+    if(!start)return;
+    const t=Array.from(event.changedTouches).find(t=>t.identifier===start.id);
+    if(t&&Math.hypot(t.clientX-start.x,t.clientY-start.y)<=16&&insideSheep(t.clientX,t.clientY))react();
+  },{capture:true,passive:true});
+  card.addEventListener('touchcancel',()=>{touchStart=null},{capture:true,passive:true});
 })();
