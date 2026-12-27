@@ -19,8 +19,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Serif+KR:wght@200..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="background.css">
-  <link rel="stylesheet" href="style.css?v=20261227-8">
-  <script defer src="script.js?v=20261227-8"></script>
+  <link rel="stylesheet" href="style.css?v=20261227-15">
+  <script defer src="script.js?v=20261227-15"></script>
 </head>
 <body>
   <main class="card" aria-label="2027 New Year greeting">
@@ -35,8 +35,14 @@
       <img class="cloud cloud-6" src="cloud.png" alt="">
     </div>
     <button type="button" class="sheep" aria-label="붉은 양 터치">
-      <img class="sheep-sprite sheep-normal" src="sheep.png?v=20261227-9" alt="" draggable="false">
-      <img class="sheep-sprite sheep-surprised" src="sheep-surprised.png?v=20261227-9" alt="" draggable="false" loading="eager">
+      <span class="sheep-skin sheep-skin-red">
+        <img class="sheep-sprite sheep-red sheep-normal" src="sheep.png?v=20261227-9" alt="" draggable="false">
+        <img class="sheep-sprite sheep-red sheep-surprised" src="sheep-surprised.png?v=20261227-9" alt="" draggable="false" loading="eager">
+      </span>
+      <span class="sheep-skin sheep-skin-devil">
+        <img class="sheep-sprite sheep-devil-normal" src="sheep-devil.png?v=20261227-15" alt="" draggable="false" loading="eager">
+        <img class="sheep-sprite sheep-devil-surprised" src="sheep-devil-surprised.png?v=20261227-15" alt="" draggable="false" loading="eager">
+      </span>
     </button>
     <nav class="languages" aria-label="Language">
       <button type="button" data-lang="ko" aria-pressed="true" lang="ko">한국어</button>

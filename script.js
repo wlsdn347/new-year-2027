@@ -47,7 +47,7 @@ function lines(node,values){node.replaceChildren();values.forEach((s,i)=>{if(i)n
 function setLanguage(lang){
   const copy=messages[lang][audience];
   document.documentElement.lang=lang;
-  document.querySelector('.sheep')?.setAttribute('aria-label',lang==='it'?'Tocca la pecorella':'붉은 양 터치');
+  document.querySelector('.sheep')?.setAttribute('aria-label',lang==='it'?'Tocca la pecorella':'양 터치');
   document.title=lang==='ko'?'2027 · 새해 복 많이 받으세요':'2027 · Felice anno nuovo!';
   lines(document.getElementById('heading'),messages[lang].title);
   lines(document.getElementById('message'),copy.slice(1,-1));
@@ -57,18 +57,36 @@ function setLanguage(lang){
 document.querySelectorAll('[data-lang]').forEach(button=>button.addEventListener('click',()=>setLanguage(button.dataset.lang)));
 setLanguage(inferLanguage());
 
-// Two transparent sprites, preloaded before the first reaction.
+// Two preloaded expression frames per skin.
 (function initSheepReaction(){
   const button=document.querySelector('.sheep');
   if(!button)return;
-  const sprites=Array.from(button.querySelectorAll('.sheep-sprite'));
-  if(sprites.length!==2)return;
-  const ready=Promise.all(sprites.map(img=>new Promise((resolve,reject)=>{
+  const EASTER_EGG_TAPS=27; // Hidden New Year Easter egg.
+  let tapCount=0;
+  let unlockRequested=false;
+  let devilLoaded=false;
+  let transformed=false;
+  let lastTouchAt=-Infinity;
+  function preloadSprites(sprites){
+    if(sprites.length!==2)return Promise.resolve(false);
+    return Promise.all(Array.from(sprites).map(img=>new Promise((resolve,reject)=>{
     if(img.complete){img.naturalWidth?resolve():reject();return}
     img.addEventListener('load',resolve,{once:true});
     img.addEventListener('error',reject,{once:true});
   }).then(()=>img.decode?img.decode().catch(()=>{}):undefined))).then(()=>true,()=>false);
+  }
+  const ready=preloadSprites(button.querySelectorAll('.sheep-red'));
+  const devilReady=preloadSprites(button.querySelectorAll('.sheep-devil-normal,.sheep-devil-surprised'));
   let running=false;
+  devilReady.then(loaded=>{
+    devilLoaded=loaded;
+    if(loaded&&unlockRequested&&!transformed&&!running)react();
+  });
+  function handleTap(){
+    tapCount++;
+    if(tapCount>=EASTER_EGG_TAPS)unlockRequested=true;
+    react();
+  }
   async function react(){
     if(running)return;
     running=true;
@@ -76,16 +94,42 @@ setLanguage(inferLanguage());
     button.classList.add('is-reacting');
     const start=performance.now();
     let current=-1;
+    let surprisedSince=0;
+    let dissolveStartedAt=null;
     function tick(now){
       const elapsed=now-start;
       const frame=elapsed<100?0:elapsed<730?1:0;
-      if(frame!==current){button.classList.toggle('is-surprised',frame===1);current=frame}
+      if(frame!==current){
+        button.classList.toggle('is-surprised',frame===1);
+        if(frame===1)surprisedSince=now;
+        current=frame;
+      }
+      // Keep red frame 2 opaque until devil frame 2 has fully faded in.
+      if(frame===1&&now-surprisedSince>=100&&elapsed<=480&&unlockRequested&&devilLoaded&&!transformed){
+        button.classList.add('is-devil');
+        dissolveStartedAt=now;
+        transformed=true;
+      }
+      if(dissolveStartedAt!==null&&now-dissolveStartedAt>=180){
+        button.classList.add('is-devil-settled');
+        dissolveStartedAt=null;
+      }
       if(elapsed<960){requestAnimationFrame(tick)}
-      else{button.classList.remove('is-reacting','is-surprised');running=false}
+      else{
+        if(transformed)button.classList.add('is-devil-settled');
+        button.classList.remove('is-reacting','is-surprised');
+        running=false;
+        // If the threshold was reached during recovery, use the next surprised phase.
+        if(unlockRequested&&devilLoaded&&!transformed)react();
+      }
     }
     requestAnimationFrame(tick);
   }
-  button.addEventListener('click',react);
+  button.addEventListener('click',event=>{
+    // Native touchend can be followed by a synthetic click: count it once.
+    if(event.detail!==0&&performance.now()-lastTouchAt<700)return;
+    handleTap();
+  });
   // Honor real touch taps independently of synthetic click and CSS hit testing.
   const card=button.closest('.card');
   let touchStart=null;
@@ -103,7 +147,10 @@ setLanguage(inferLanguage());
     const start=touchStart;touchStart=null;
     if(!start)return;
     const t=Array.from(event.changedTouches).find(t=>t.identifier===start.id);
-    if(t&&Math.hypot(t.clientX-start.x,t.clientY-start.y)<=16&&insideSheep(t.clientX,t.clientY))react();
+    if(t&&Math.hypot(t.clientX-start.x,t.clientY-start.y)<=16&&insideSheep(t.clientX,t.clientY)){
+      lastTouchAt=performance.now();
+      handleTap();
+    }
   },{capture:true,passive:true});
   card.addEventListener('touchcancel',()=>{touchStart=null},{capture:true,passive:true});
 })();
