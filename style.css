@@ -13,13 +13,13 @@ body{margin:0;min-height:100svh;display:grid;place-items:center;font-family:"Not
 .cloud-5{width:34%;left:-12%;top:75%;--drift-distance:42px;animation-duration:13s;animation-delay:-4s;opacity:.53}
 .cloud-6{width:31%;right:-10%;top:83%;--drift-distance:-38px;animation-duration:16s;animation-delay:-8s;opacity:.48}
 .mountains{width:157%;left:-28.5%;bottom:0;min-height:23%;object-fit:cover;object-position:center bottom;animation:rise .9s ease-out both}
-.sheep{width:159%;left:-29.5%;bottom:-20px;transform-origin:50% 90%;animation:rise 1s .2s cubic-bezier(.2,.7,.3,1) both, sheep-breathe 3.8s 1.2s ease-in-out infinite}
+.sheep{position:absolute;z-index:0;display:block;appearance:none;border:0;padding:0;background:transparent;cursor:pointer;touch-action:manipulation;user-select:none;aspect-ratio:1;clip-path:inset(54% 21% 0 21%);width:159%;left:-29.5%;bottom:-20px;transform-origin:50% 90%;animation:rise 1s .2s cubic-bezier(.2,.7,.3,1) both, sheep-breathe 3.8s 1.2s ease-in-out infinite}
 .languages{position:absolute;top:max(18px,env(safe-area-inset-top));right:18px;z-index:2;display:flex;align-items:center;gap:5px}
 .languages button{appearance:none;border:0;background:transparent;font:500 14px/1.2 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;color:#6c7769;padding:10px 6px;min-height:44px;cursor:pointer}
 .languages button[aria-pressed="true"]{color:#263d2a;text-decoration:underline;text-underline-offset:5px}
 .languages span{height:12px;width:1px;background:#9aa69a}
 .languages button:focus-visible{outline:2px solid #617c63;border-radius:4px;outline-offset:2px}
-.greeting{width:100%;position:relative;text-align:center;padding:clamp(100px,13svh,138px) 25px 0;animation:appear .8s ease-out both}
+.greeting{width:100%;position:relative;z-index:1;text-align:center;padding:clamp(100px,13svh,138px) 25px 0;animation:appear .8s ease-out both}
 .year{margin:0 0 26px;line-height:0;display:flex;justify-content:center}
 .year img{display:block;width:clamp(145px,43vw,190px);height:auto}
 h1{font-family:"Noto Serif KR","AppleMyungjo","Nanum Myeongjo","Noto Serif CJK KR","Batang",Georgia,serif;font-size:clamp(39px,10.65vw,55px);font-weight:700;line-height:1.27;letter-spacing:-.045em;color:#202c24;margin:0;word-break:keep-all}
@@ -38,3 +38,10 @@ html[lang="it"] .signature{font:italic 700 16px/1.4 "Noto Serif KR",Georgia,seri
 @media (max-width:360px){.greeting{padding-inline:17px}h1{font-size:37px}.message{font-size:16px}}
 @media (min-width:600px){body{background:radial-gradient(ellipse at center,#f0f2ed,#bfc9bf)}.card{box-shadow:0 0 70px #52655730;min-height:max(850px,100svh)}.greeting{padding-top:106px}.sheep{width:140%;left:-20%}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+
+/* Two expression frames, with independent smooth body movement. */
+.sheep img{display:block;width:100%;height:100%;pointer-events:none;user-select:none}
+.sheep:focus-visible{filter:drop-shadow(0 0 5px #49684a)}
+.sheep.is-reacting{animation:rise 1s .2s cubic-bezier(.2,.7,.3,1) both,sheep-breathe 3.8s 1.2s ease-in-out infinite,sheep-react 960ms ease-in-out both}
+@keyframes sheep-react{0%{translate:0 0;scale:1 1}13%{translate:0 3px;scale:1.025 .98}35%{translate:0 -12px;scale:.99 1.035}61%{translate:0 -3px;scale:1 1.009}76%{translate:0 2px;scale:1.007 .994}100%{translate:0 0;scale:1 1}}
+@media(prefers-reduced-motion:reduce){.sheep.is-reacting{animation:none!important}}

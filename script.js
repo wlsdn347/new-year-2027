@@ -47,6 +47,7 @@ function lines(node,values){node.replaceChildren();values.forEach((s,i)=>{if(i)n
 function setLanguage(lang){
   const copy=messages[lang][audience];
   document.documentElement.lang=lang;
+  document.querySelector('.sheep')?.setAttribute('aria-label',lang==='it'?'Tocca la pecorella':'붉은 양 터치');
   document.title=lang==='ko'?'2027 · 새해 복 많이 받으세요':'2027 · Felice anno nuovo!';
   lines(document.getElementById('heading'),messages[lang].title);
   lines(document.getElementById('message'),copy.slice(1,-1));
@@ -55,3 +56,33 @@ function setLanguage(lang){
 }
 document.querySelectorAll('[data-lang]').forEach(button=>button.addEventListener('click',()=>setLanguage(button.dataset.lang)));
 setLanguage(inferLanguage());
+
+// Two transparent sprites, preloaded before the first reaction.
+(function initSheepReaction(){
+  const button=document.querySelector('.sheep');
+  const image=document.querySelector('#sheep-frame');
+  if(!button||!image)return;
+  const paths=['sheep.png','sheep-surprised.png'];
+  const sprites=paths.map(src=>{const img=new Image();img.src=src;return img});
+  const ready=Promise.all(sprites.map(img=>img.decode?img.decode():new Promise((resolve,reject)=>{
+    if(img.complete){img.naturalWidth?resolve():reject();return}
+    img.onload=resolve;img.onerror=reject;
+  }))).then(()=>true,()=>false);
+  let running=false;
+  button.addEventListener('click',async()=>{
+    if(running)return;
+    running=true;
+    if(!await ready){running=false;return}
+    button.classList.add('is-reacting');
+    const start=performance.now();
+    let current=-1;
+    function tick(now){
+      const elapsed=now-start;
+      const frame=elapsed<100?0:elapsed<730?1:0;
+      if(frame!==current){image.src=paths[frame];current=frame}
+      if(elapsed<960){requestAnimationFrame(tick)}
+      else{button.classList.remove('is-reacting');image.src=paths[0];running=false}
+    }
+    requestAnimationFrame(tick);
+  });
+})();
