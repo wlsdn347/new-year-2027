@@ -40,7 +40,12 @@ html[lang="it"] .signature{font:italic 700 16px/1.4 "Noto Serif KR",Georgia,seri
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
 
 /* Two expression frames, with independent smooth body movement. */
-.sheep img{display:block;width:100%;height:100%;pointer-events:none;user-select:none}
+.sheep{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;backface-visibility:hidden}
+.sheep:active{background:transparent}
+.sheep:focus:not(:focus-visible){outline:none}
+.sheep-sprite{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none;user-select:none;backface-visibility:hidden}
+.sheep-surprised{opacity:0;will-change:opacity}
+.sheep.is-surprised .sheep-surprised{opacity:1}
 .sheep:focus-visible{filter:drop-shadow(0 0 5px #49684a)}
 .sheep.is-reacting{animation:rise 1s .2s cubic-bezier(.2,.7,.3,1) both,sheep-breathe 3.8s 1.2s ease-in-out infinite,sheep-react 960ms ease-in-out both}
 @keyframes sheep-react{0%{translate:0 0;scale:1 1}13%{translate:0 3px;scale:1.025 .98}35%{translate:0 -12px;scale:.99 1.035}61%{translate:0 -3px;scale:1 1.009}76%{translate:0 2px;scale:1.007 .994}100%{translate:0 0;scale:1 1}}

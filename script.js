@@ -60,16 +60,14 @@ setLanguage(inferLanguage());
 // Two transparent sprites, preloaded before the first reaction.
 (function initSheepReaction(){
   const button=document.querySelector('.sheep');
-  const image=document.querySelector('#sheep-frame');
-  if(!button||!image)return;
-  const paths=['sheep.png','sheep-surprised.png'];
-  const ready=Promise.all(paths.map(src=>new Promise((resolve,reject)=>{
-    const img=new Image();
-    img.onload=()=>resolve(img);
-    img.onerror=reject;
-    img.src=src;
-    if(img.complete&&img.naturalWidth)resolve(img);
-  }))).then(()=>true,()=>false);
+  if(!button)return;
+  const sprites=Array.from(button.querySelectorAll('.sheep-sprite'));
+  if(sprites.length!==2)return;
+  const ready=Promise.all(sprites.map(img=>new Promise((resolve,reject)=>{
+    if(img.complete){img.naturalWidth?resolve():reject();return}
+    img.addEventListener('load',resolve,{once:true});
+    img.addEventListener('error',reject,{once:true});
+  }).then(()=>img.decode?img.decode().catch(()=>{}):undefined))).then(()=>true,()=>false);
   let running=false;
   async function react(){
     if(running)return;
@@ -81,9 +79,9 @@ setLanguage(inferLanguage());
     function tick(now){
       const elapsed=now-start;
       const frame=elapsed<100?0:elapsed<730?1:0;
-      if(frame!==current){image.src=paths[frame];current=frame}
+      if(frame!==current){button.classList.toggle('is-surprised',frame===1);current=frame}
       if(elapsed<960){requestAnimationFrame(tick)}
-      else{button.classList.remove('is-reacting');image.src=paths[0];running=false}
+      else{button.classList.remove('is-reacting','is-surprised');running=false}
     }
     requestAnimationFrame(tick);
   }
