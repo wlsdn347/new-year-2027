@@ -1,3 +1,21 @@
+// Try the KakaoTalk external-browser scheme once, without blocking the card.
+(function openInDefaultBrowser() {
+  const ua = navigator.userAgent || '';
+  if (!/KAKAOTALK/i.test(ua) || !/Android|iPhone|iPad|iPod/i.test(ua)) return;
+  if (location.protocol !== 'https:') return;
+  const target = new URL(location.href);
+  if (target.searchParams.get('ext') === '1') return;
+  try {
+    const key = 'new-year-external:' + target.pathname + target.search;
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, '1');
+  } catch (_) { /* The URL marker still protects the redirected page. */ }
+  target.searchParams.set('ext', '1');
+  try {
+    location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(target.href);
+  } catch (_) { /* The greeting remains usable in KakaoTalk. */ }
+})();
+
 const messages={
   ko: {
     title:['새해 복','많이 받으세요'],
